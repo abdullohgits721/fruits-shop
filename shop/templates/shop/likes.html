@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+<div class="container-fluid page-header py-5" style="background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('{% static 'imgs/cart-page-header-img.jpg'%}'); position: relative;">
+
+    <h1 class="text-center text-white display-6" style="position: relative; z-index: 2;">Like</h1>
+    <ol class="breadcrumb justify-content-center mb-0" style="position: relative; z-index: 2;">
+        <li class="breadcrumb-item"><a href="#">Home</a></li>
+        <li class="breadcrumb-item"><a href="#">Pages</a></li>
+        <li class="breadcrumb-item active text-white">Like</li>
+    </ol>
+</div>
+<div class="container p-0" style="margin-top: 50px;">
+    <h2>Liked Products</h2>
+    <div class="row g-4 mt-3 ">
+            {% for product in products %}
+            {% include 'shop/components/product_item.html'%}
+            {% empty %}
+                <h4 class="text-center text-muted mb-5">No products have been liked yet.</h4>
+            {% endfor %}
+    </div>
+</div>
+
+{% endblock main %}

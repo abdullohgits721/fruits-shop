@@ -1,0 +1,449 @@
+{% load shop_tags %}
+<div class="container-fluid fruite py-5">
+  <div class="container py-5">
+    <div class="tab-class text-center">
+      <div class="row g-4">
+        <div class="col-lg-4 text-start">
+          <h1>Our Organic Products</h1>
+        </div>
+        <div class="col-lg-8 text-end">
+          <ul class="nav nav-pills d-inline-flex text-center mb-5">
+            <li class="nav-item">
+              <a
+                class="d-flex m-2 py-2 bg-light rounded-pill active"
+                data-bs-toggle="pill"
+                href="#tab-1"
+              >
+                <span class="text-dark" style="width: 130px">All Products</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="d-flex py-2 m-2 bg-light rounded-pill"
+                data-bs-toggle="pill"
+                href="#tab-2"
+              >
+                <span class="text-dark" style="width: 130px">Vegetables</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="d-flex m-2 py-2 bg-light rounded-pill"
+                data-bs-toggle="pill"
+                href="#tab-3"
+              >
+                <span class="text-dark" style="width: 130px">Fruits</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="d-flex m-2 py-2 bg-light rounded-pill"
+                data-bs-toggle="pill"
+                href="#tab-4"
+              >
+                <span class="text-dark" style="width: 130px">Bread</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="d-flex m-2 py-2 bg-light rounded-pill"
+                data-bs-toggle="pill"
+                href="#tab-5"
+              >
+                <span class="text-dark" style="width: 130px">Meat</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="tab-content">
+        <div id="tab-1" class="tab-pane fade show p-0 active">
+          <div class="row g-4">
+            <div class="col-lg-12">
+              <div class="row g-4">
+                {% for product in products %}
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                  <div class="rounded position-relative fruite-item">
+                    <div class="fruite-img">
+                      {% if product.image %}
+                      <img
+                        src="{{product.image.url}}"
+                        class="img-fluid w-100 rounded-top"
+                        style="height: 230px;"
+                        alt=""
+                      />
+                      {% else %}
+                      {% endif %}
+                    </div>
+                    {% if product.category.title == "Fruits" %}
+                    <div
+                      class="text-white bg-secondary px-3 py-1 rounded position-absolute"
+                      style="top: 10px; left: 10px">
+                    
+                      {{product.category}}
+                    </div>
+                    {% elif product.category.title == "Vegetables" %}
+                    <div
+                      class="text-white px-3 py-1 rounded position-absolute"
+                      style="top: 10px; left: 10px; background-color: green;">
+                    
+                      {{product.category}}
+                    </div>
+                    {% elif product.category.title == "Meat" %}
+                    <div
+                      class="text-white px-3 py-1 rounded position-absolute"
+                      style="top: 10px; left: 10px; background-color: #ba0101ff;">
+                    
+                      {{product.category}}
+                    </div>
+                    {% elif product.category.title == "Bread" %}
+                    <div
+                      class="text-white px-3 py-1 rounded position-absolute"
+                      style="top: 10px; left: 10px; background-color: #d5b131ff;">
+                    
+                      {{product.category}}
+                    </div>
+                    {% endif %}
+                    <div
+                      class="p-4 border border-secondary border-top-0 rounded-bottom"
+                    >
+                      <a href="{% url 'detail' product.pk %}" style="font-size: 24px; color: #45595b; font-family: Raleway, sans-serif;">{{product.name}}</a>
+                      <p>
+                        {{product.description|truncatewords:8}}
+                      </p>
+                      <div class="d-flex justify-content-center flex-column gap-2">
+                        <p class="text-dark fs-5 fw-bold mb-0">${{product.price}} / kg</p>
+                        {% if request.user.is_authenticated %}
+                        {% get_cart request.user as cart %}
+                        {% get_likes request.user as likes %}
+                        {% if product in cart %}
+                        <a
+                          href="{% url 'cart_add' product.pk %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Added to cart</a
+                        >
+                        {% else %}
+                        <a
+                          href="{% url 'cart_add' product.pk %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                        >
+                        {% endif %}
+                        <a
+                          href="{% url 'user_like' product.pk %}"
+                          class="btn border border-secondary rounded-pill px-2 py-1 bg-white text-primary"
+                          style="position: absolute; top: 10px; right: 10px;">
+                          {% if product in likes %}
+                          <i class="fas fa-heart text-primary"></i>
+                          {% else %}
+                          <i class="far fa-heart text-primary"></i>
+                          {% endif %}
+                          </a>
+                        {% else %}
+                        <a
+                          href="{% url 'login' %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                        >
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="tab-2" class="tab-pane fade show p-0">
+          <div class="row g-4">
+            <div class="col-lg-12">
+              <div class="row g-4">
+                {% for veg in vegetables %}
+                <div class="col-md-6 col-lg-4 col-xl-3" style="height: 100%">
+                  <div class="rounded position-relative fruite-item">
+                    <div class="fruite-img">
+                      <img
+                        src="{{veg.image.url}}"
+                        class="img-fluid w-100 rounded-top"
+                        style="height: 250px;"
+                        alt=""
+                      />
+                    </div>
+                    <div
+                      class="text-white px-3 py-1 rounded position-absolute"
+                      style="top: 10px; left: 10px; background-color: green;"
+                    >
+                      {{veg.category}}
+                    </div>
+                    <div
+                      class="p-4 border border-secondary border-top-0 rounded-bottom"
+                    >
+                      <a href="{% url 'detail' veg.pk %}" style="font-size: 24px; color: #45595b; font-family: Raleway, sans-serif;">{{veg.name}}</a>
+                      <p>
+                       {{veg.description|truncatewords:8}}
+                      </p>
+                      <div class="d-flex justify-content-center flex-column gap-2">
+                        <p class="text-dark fs-5 fw-bold mb-0">${{veg.price}} / kg</p>
+                        {% if request.user.is_authenticated %}
+                        {% get_cart request.user as cart %}
+                        {% get_likes request.user as likes %}
+                        {% if veg in cart %}
+                        <a
+                          href="{% url 'cart_add' veg.pk %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Added to cart</a
+                        >
+                        {% else %}
+                        <a
+                          href="{% url 'cart_add' veg.pk %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                        >
+                        {% endif %}
+                        <a
+                          href="{% url 'user_like' veg.pk %}"
+                          class="btn border border-secondary rounded-pill px-2 py-1 bg-white text-primary"
+                          style="position: absolute; top: 10px; right: 10px;">
+                          {% if veg in likes %}
+                          <i class="fas fa-heart text-primary"></i>
+                          {% else %}
+                          <i class="far fa-heart text-primary"></i>
+                          {% endif %}
+                          </a>
+                        {% else %}
+                        <a
+                          href="{% url 'login' %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                        >
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="tab-3" class="tab-pane fade show p-0">
+          <div class="row g-4">
+            <div class="col-lg-12">
+              <div class="row g-4">
+                {% for fruit in fruits %}
+                <div class="col-md-6 col-lg-4 col-xl-3" style="height: 100%">
+                  <div class="rounded position-relative fruite-item">
+                    <div class="fruite-img">
+                      <img
+                        src="{{fruit.image.url}}"
+                        class="img-fluid w-100 rounded-top"
+                        style="height: 250px;"
+                        alt=""
+                      />
+                    </div>
+                    <div
+                      class="text-white bg-secondary px-3 py-1 rounded position-absolute"
+                      style="top: 10px; left: 10px"
+                    >
+                      {{fruit.category}}
+                    </div>
+                    <div
+                      class="p-4 border border-secondary border-top-0 rounded-bottom"
+                    >
+                      <a href="{% url 'detail' fruit.pk %}" style="font-size: 24px; color: #45595b; font-family: Raleway, sans-serif;">{{fruit.name}}</a>
+                      <p>
+                       {{fruit.description|truncatewords:8}}
+                      </p>
+                      <div class="d-flex justify-content-center flex-column gap-2">
+                        <p class="text-dark fs-5 fw-bold mb-0">${{fruit.price}} / kg</p>
+                        {% if request.user.is_authenticated %}
+                        {% get_cart request.user as cart %}
+                        {% get_likes request.user as likes %}
+                        {% if fruit in cart %}
+                        <a
+                          href="{% url 'cart_add' fruit.pk %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Added to cart</a
+                        >
+                        {% else %}
+                        <a
+                          href="{% url 'cart_add' fruit.pk %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                        >
+                        {% endif %}
+                        <a
+                          href="{% url 'user_like' fruit.pk %}"
+                          class="btn border border-secondary rounded-pill px-2 py-1 bg-white text-primary"
+                          style="position: absolute; top: 10px; right: 10px;">
+                          {% if fruit in likes %}
+                          <i class="fas fa-heart text-primary"></i>
+                          {% else %}
+                          <i class="far fa-heart text-primary"></i>
+                          {% endif %}
+                          </a>
+                        {% else %}
+                        <a
+                          href="{% url 'login' %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                        >
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="tab-4" class="tab-pane fade show p-0">
+          <div class="row g-4">
+            <div class="col-lg-12">
+              <div class="row g-4">
+               {% for bread in breads %}
+                <div class="col-md-6 col-lg-4 col-xl-3" style="height: 100%">
+                  <div class="rounded position-relative fruite-item">
+                    <div class="fruite-img">
+                      <img
+                        src="{{bread.image.url}}"
+                        class="img-fluid w-100 rounded-top"
+                        style="height: 250px;"
+                        alt=""
+                      />
+                    </div>
+                    <div
+                      class="text-white px-3 py-1 rounded position-absolute"
+                      style="top: 10px; left: 10px; background-color: #d5b131ff;"
+                    >
+                      {{bread.category}}
+                    </div>
+                    <div
+                      class="p-4 border border-secondary border-top-0 rounded-bottom"
+                    >
+                      <a href="{% url 'detail' bread.pk %}" style="font-size: 24px; color: #45595b; font-family: Raleway, sans-serif;">{{bread.name}}</a>
+                      <p>
+                       {{bread.description|truncatewords:8}}
+                      </p>
+                     <div class="d-flex justify-content-center flex-column gap-2">
+                        <p class="text-dark fs-5 fw-bold mb-0">${{bread.price}} / kg</p>
+                        {% if request.user.is_authenticated %}
+                        {% get_cart request.user as cart %}
+                        {% get_likes request.user as likes %}
+                        {% if bread in cart %}
+                        <a
+                          href="{% url 'cart_add' bread.pk %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Added to cart</a
+                        >
+                        {% else %}
+                        <a
+                          href="{% url 'cart_add' bread.pk %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                        >
+                        {% endif %}
+                        <a
+                          href="{% url 'user_like' bread.pk %}"
+                          class="btn border border-secondary rounded-pill px-2 py-1 bg-white text-primary"
+                          style="position: absolute; top: 10px; right: 10px;">
+                          {% if bread in likes %}
+                          <i class="fas fa-heart text-primary"></i>
+                          {% else %}
+                          <i class="far fa-heart text-primary"></i>
+                          {% endif %}
+                          </a>
+                        {% else %}
+                        <a
+                          href="{% url 'login' %}"
+                          class="btn border border-secondary rounded-pill px-3 text-primary"
+                          ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                        >
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="tab-5" class="tab-pane fade show p-0">
+          <div class="row g-4">
+            <div class="col-lg-12">
+              <div class="row g-4">
+                {% for meat in meats %}
+                <div class="col-md-6 col-lg-4 col-xl-3" style="height: 100%">
+                  <div class="rounded position-relative fruite-item">
+                    <div class="fruite-img">
+                      <img
+                        src="{{meat.image.url}}"
+                        class="img-fluid w-100 rounded-top"
+                        style="height: 250px;"
+                        alt=""
+                      />
+                    </div>
+                    <div
+                      class="text-white px-3 py-1 rounded position-absolute"
+                      style="top: 10px; left: 10px; background-color: #ba0101ff;"
+                    >
+                      {{meat.category}}
+                    </div>
+                    <div
+                      class="p-4 border border-secondary border-top-0 rounded-bottom"
+                    >
+                      <a href="{% url 'detail' meat.pk %}" style="font-size: 24px; color: #45595b; font-family: Raleway, sans-serif;">{{meat.name}}</a>
+                      <p>
+                       {{meat.description|truncatewords:8}}
+                      </p>
+                      <div class="d-flex justify-content-center flex-column gap-2">
+                        <p class="text-dark fs-5 fw-bold mb-0">${{meat.price}} / kg</p>
+                        {% if request.user.is_authenticated %}
+                          {% get_cart request.user as cart %}
+                          {% get_likes request.user as likes %}
+                          {% if meat in cart %}
+                          <a
+                            href="{% url 'cart_add' meat.pk %}"
+                            class="btn border border-secondary rounded-pill px-3 text-primary"
+                            ><i class="fa fa-shopping-bag me-2 text-primary"></i> Added to cart</a
+                          >
+                          {% else %}
+                          <a
+                            href="{% url 'cart_add' meat.pk %}"
+                            class="btn border border-secondary rounded-pill px-3 text-primary"
+                            ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                          >
+                          {% endif %}
+                          <a
+                          href="{% url 'user_like' meat.pk %}"
+                          class="btn border border-secondary rounded-pill px-2 py-1 bg-white text-primary"
+                          style="position: absolute; top: 10px; right: 10px;">
+                          {% if meat in likes %}
+                          <i class="fas fa-heart text-primary"></i>
+                          {% else %}
+                          <i class="far fa-heart text-primary"></i>
+                          {% endif %}
+                          </a>
+                          {% else %}
+                          <a
+                            href="{% url 'login' %}"
+                            class="btn border border-secondary rounded-pill px-3 text-primary"
+                            ><i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart</a
+                          >
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

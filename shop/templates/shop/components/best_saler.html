@@ -1,0 +1,55 @@
+{% load shop_tags %}
+<div class="container-fluid py-5">
+  <div class="container py-5">
+    <div class="text-center mx-auto mb-5" style="max-width: 700px">
+      <h1 class="display-4">Bestseller Products</h1>
+      <p>
+        Latin words, combined with a handful of model sentence structures, to
+        generate Lorem Ipsum which looks reasonable.
+      </p>
+    </div>
+    <div class="row g-4">
+      {% for best in best_sellers %}
+        <div class="col-lg-6 col-xl-4">
+            <div class="p-4 rounded bg-light">
+                <div class="row align-items-center position-relative">
+                    <div class="col-6">
+                        {% if best.image %}
+                            <img src="{{ best.image.url }}" class="img-fluid rounded-circle position-absolute" style="width: 162px; height: 162px; left: 3%; top: 0;" alt="{{ best.name }}">
+                        {% endif %}
+                    </div>
+                    <div class="col-6">
+                        <a href="{% url 'detail' best.pk %}" style="font-size: 24px; color: #45595b; font-family: Raleway, sans-serif;" class="h5">{{ best.name }}</a>
+                        <div class="d-flex my-3">
+                            <i class="fas fa-star text-primary"></i>
+                            <i class="fas fa-star text-primary"></i>
+                            <i class="fas fa-star text-primary"></i>
+                            <i class="fas fa-star text-primary"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4 class="mb-3">{{ best.price }} $</h4>
+                        {% if request.user.is_authenticated %}
+                        {% get_cart request.user as cart %}
+                        {% if best in cart %}
+                        <a href="{% url 'cart_add' best.pk %}" class="btn border border-secondary rounded-pill px-3 text-primary">
+                            <i class="fa fa-shopping-bag me-2 text-primary"></i> Added to cart
+                        </a>
+                        {% else %}
+                        <a href="{% url 'cart_add' best.pk %}" class="btn border border-secondary rounded-pill px-3 text-primary">
+                            <i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart
+                        </a>
+                        {% endif %}
+                        {% else %}
+                        <a href="{% url 'login' %}" class="btn border border-secondary rounded-pill px-3 text-primary">
+                            <i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+      {% endfor %}
+      
+    </div>
+  </div>
+</div>

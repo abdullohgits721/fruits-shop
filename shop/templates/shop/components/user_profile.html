@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block body_class %}profile-body{% endblock %}
+
+{% block header %}{% endblock header %}
+
+{% block main %}
+<div class="profile-container">
+    <div class="profile-card">
+        <a class="go_home_link" href="{% url 'home' %}"><i class="fas fa-arrow-left"></i></a>
+        <div class="profile-header">
+            <div class="avatar">
+                <img src="{{ user.profile.image.url|default:'https://i.pinimg.com/736x/2c/47/d5/2c47d5dd5b532f83bb55c4cd6f5bd1ef.jpg' }}" alt="Profile">
+            </div>
+            <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+            <p>{{ user.email }}</p>
+        </div>
+
+        <div class="profile-info">
+            <div class="info-row">
+                <span>Phone:</span>
+                <strong>{{ user.phone }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Country:</span>
+                <strong>{{ user.country }}</strong>
+            </div>
+        </div>
+
+        <div class="profile-actions d-flex align-items-center justify-content-center mt-4">
+            <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+        </div>
+
+    </div>
+</div>
+{% endblock main %}
+
+
+{% block footer %}{% endblock footer %}
